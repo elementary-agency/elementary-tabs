@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Elementary Tabs – Block Editor Styles
+   ========================================================================== */
+
+.etabs-editor-root {
+	border: 1px dashed rgba(107, 114, 128, 0.35);
+	border-radius: 10px;
+	padding: 14px;
+	box-sizing: border-box;
+}
+
+.etabs-editor-topbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 10px;
+	margin-bottom: 14px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.etabs-editor-topbar__left,
+.etabs-editor-topbar__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.etabs-editor-badge {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #1e293b;
+	background: #e2e8f0;
+	padding: 3px 8px;
+	border-radius: 4px;
+}
+
+.etabs-editor-mode-hint {
+	font-size: 12px;
+	color: #64748b;
+	font-weight: 500;
+}
+
+/* Editor Stage Layout Preview */
+.etabs-editor-stage {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.etabs-editor-root.etabs-preview-horizontal .etabs-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--etabs-tab-gap, 8px);
+	margin-bottom: var(--etabs-nav-mb, 24px);
+}
+
+.etabs-editor-root.etabs-preview-horizontal.etabs-align-center .etabs-nav {
+	justify-content: center;
+}
+
+.etabs-editor-root.etabs-preview-horizontal.etabs-align-right .etabs-nav {
+	justify-content: flex-end;
+}
+
+.etabs-editor-root.etabs-preview-horizontal.etabs-align-stretch .etabs-nav .etabs-tab-btn {
+	flex: 1 1 0%;
+}
+
+.etabs-editor-root.etabs-preview-vertical .etabs-editor-stage {
+	flex-direction: row;
+	align-items: flex-start;
+	gap: var(--etabs-vgap, 28px);
+}
+
+.etabs-editor-root.etabs-preview-vertical.etabs-vpos-right .etabs-editor-stage {
+	flex-direction: row-reverse;
+}
+
+.etabs-editor-root.etabs-preview-vertical .etabs-nav {
+	display: flex;
+	flex-direction: column;
+	flex: 0 0 var(--etabs-vnav-width, 280px);
+	width: var(--etabs-vnav-width, 280px);
+	gap: var(--etabs-tab-gap, 8px);
+	margin-bottom: 0;
+}
+
+.etabs-editor-root .etabs-tab-btn {
+	font-size: var(--etabs-tab-fs-current, 16px);
+}
+
+/* Accordion Preview in Editor */
+.etabs-editor-root.etabs-preview-accordion .etabs-editor-stage {
+	display: flex;
+	flex-direction: column;
+	gap: var(--etabs-acc-gap, 12px);
+}
+
+.etabs-editor-acc-trigger.is-open {
+	color: var(--etabs-acc-active-color, #111827);
+	background: var(--etabs-acc-active-bg, transparent);
+	border-color: var(--etabs-acc-active-border, #111827);
+}
+
+.etabs-editor-acc-trigger.is-open .etabs-acc-icon {
+	color: var(--etabs-acc-icon-active-col, currentColor);
+}
+
+.etabs-editor-root.etabs-icon-style-plus-x .etabs-editor-acc-trigger.is-open .etabs-acc-icon svg {
+	transform: rotate(45deg);
+}
+
+.etabs-editor-root.etabs-icon-style-plus-minus .etabs-editor-acc-trigger.is-open .etabs-icon-line--v {
+	transform: scaleY(0);
+	opacity: 0;
+}
+
+.etabs-editor-root.etabs-icon-style-chevron .etabs-editor-acc-trigger.is-open .etabs-acc-icon svg {
+	transform: rotate(180deg);
+}
+
+/* Active Panel Box in Editor */
+.etabs-editor-panels {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: 100%;
+	box-sizing: border-box;
+	padding: var(--etabs-panel-pad-current, 24px);
+	background: var(--etabs-panel-bg, transparent);
+	border: var(--etabs-panel-bw, 1px) solid var(--etabs-panel-border, #e5e7eb);
+	border-radius: var(--etabs-panel-radius, 8px);
+}
+
+/* Inline Title/Subtitle Inputs Inside Active Tab Item */
+.etabs-editor-item-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding: 10px 12px;
+	margin-bottom: 16px;
+	background: rgba(241, 245, 249, 0.85);
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+}
+
+.etabs-editor-field {
+	flex: 2 1 220px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.etabs-editor-field--sub {
+	flex: 1 1 150px;
+}
+
+.etabs-editor-field__label {
+	font-size: 11px;
+	font-weight: 600;
+	color: #475569;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.etabs-editor-field__input {
+	width: 100%;
+	padding: 6px 10px;
+	font-size: 14px;
+	color: #0f172a;
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 4px;
+	box-sizing: border-box;
+}
+
+.etabs-editor-field__input:focus {
+	outline: 2px solid #2563eb;
+	border-color: transparent;
+}
+
+/* Sidebar Compact Color Swatch Rows */
+.etabs-color-section {
+	margin-top: 12px;
+	border-top: 1px solid #e5e7eb;
+	padding-top: 8px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.etabs-color-row__btn {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 7px 8px;
+	background: transparent;
+	border: 1px solid #e5e7eb;
+	border-radius: 4px;
+	cursor: pointer;
+	text-align: left;
+	font-size: 13px;
+	color: #1e293b;
+}
+
+.etabs-color-row__btn:hover {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+}
+
+.etabs-color-popover {
+	padding: 12px;
+	min-width: 240px;
+}

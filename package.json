@@ -1,0 +1,17 @@
+{
+	"name": "elementary-tabs",
+	"version": "1.0.0",
+	"description": "Responsive Tabs and Accordion block for WordPress FSE and Gutenberg.",
+	"author": "Elementary Agency",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"scripts": {
+		"start": "wp-scripts start --webpack-copy-php",
+		"build": "wp-scripts build --webpack-copy-php",
+		"package": "npm run build && node bin/package.js"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^27.9.0",
+		"adm-zip": "^0.5.16"
+	}
+}
