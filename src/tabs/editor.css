@@ -70,8 +70,13 @@
 	justify-content: flex-end;
 }
 
-.etabs-editor-root.etabs-preview-horizontal.etabs-align-stretch .etabs-nav .etabs-tab-btn {
+.wp-block-elementary-tabs.etabs-editor-root.etabs-preview-horizontal.etabs-align-stretch .etabs-nav > button.etabs-tab-btn[type="button"] {
 	flex: 1 1 0%;
+}
+
+.etabs-editor-root.etabs-preview-horizontal.etabs-has-nav-border .etabs-nav {
+	border-bottom: 1px solid var(--etabs-nav-border, #e5e7eb);
+	padding-bottom: var(--etabs-tab-gap, 8px);
 }
 
 .etabs-editor-root.etabs-preview-vertical .etabs-editor-stage {
@@ -93,7 +98,22 @@
 	margin-bottom: 0;
 }
 
-.etabs-editor-root .etabs-tab-btn {
+.wp-block-elementary-tabs.etabs-editor-root.etabs-preview-vertical .etabs-nav > button.etabs-tab-btn[type="button"] {
+	width: 100%;
+	align-items: flex-start;
+	text-align: left;
+}
+
+.wp-block-elementary-tabs.etabs-editor-root.etabs-preview-vertical.etabs-has-indicator .etabs-nav > button.etabs-tab-btn[type="button"]::after {
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: auto;
+	width: var(--etabs-tab-indicator-h, 0px);
+	height: auto;
+}
+
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"] {
 	font-size: var(--etabs-tab-fs-current, 16px);
 }
 
@@ -104,13 +124,15 @@
 	gap: var(--etabs-acc-gap, 12px);
 }
 
-.etabs-editor-acc-trigger.is-open {
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"],
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"]:hover,
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"]:focus {
 	color: var(--etabs-acc-active-color, #111827);
 	background: var(--etabs-acc-active-bg, transparent);
 	border-color: var(--etabs-acc-active-border, #111827);
 }
 
-.etabs-editor-acc-trigger.is-open .etabs-acc-icon {
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"] .etabs-acc-icon {
 	color: var(--etabs-acc-icon-active-col, currentColor);
 }
 
@@ -218,5 +240,8 @@
 
 .etabs-color-popover {
 	padding: 12px;
-	min-width: 240px;
+	width: 260px;
+	max-height: 70vh;
+	overflow-y: auto;
+	box-sizing: border-box;
 }

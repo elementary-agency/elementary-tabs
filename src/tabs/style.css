@@ -16,22 +16,28 @@
 
 /* --------------------------------------------------------------------------
    Shared Tab Trigger Button (.etabs-tab-btn)
+   High-specificity scoping prevents theme / editor button rules from overriding
+   custom text, hover, active, border, and background colors.
    -------------------------------------------------------------------------- */
-.etabs-tab-btn {
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"] {
 	position: relative;
 	display: inline-flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
 	gap: 2px;
+	margin: 0;
 	padding: var(--etabs-tab-py, 12px) var(--etabs-tab-px, 20px);
 	font-family: inherit;
 	font-weight: var(--etabs-tab-fw, 600);
 	line-height: 1.35;
+	text-transform: none;
+	letter-spacing: normal;
 	color: var(--etabs-tab-color, #374151);
 	background: var(--etabs-tab-bg, transparent);
 	border: var(--etabs-tab-bw, 1px) solid var(--etabs-tab-border, #e5e7eb);
 	border-radius: var(--etabs-tab-radius, 6px);
+	box-shadow: none;
 	cursor: pointer;
 	text-align: center;
 	text-decoration: none;
@@ -42,37 +48,50 @@
 		border-color var(--etabs-duration, 280ms) ease;
 }
 
-.etabs-tab-btn:hover {
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"]:focus {
+	color: var(--etabs-tab-color, #374151);
+	background: var(--etabs-tab-bg, transparent);
+	border-color: var(--etabs-tab-border, #e5e7eb);
+	box-shadow: none;
+}
+
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"]:hover {
 	color: var(--etabs-tab-hover-color, #111827);
 	background: var(--etabs-tab-hover-bg, #f3f4f6);
 	border-color: var(--etabs-tab-hover-border, #d1d5db);
+	box-shadow: none;
 }
 
-.etabs-tab-btn.is-active {
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active,
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover,
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus {
 	color: var(--etabs-tab-active-color, #ffffff);
 	background: var(--etabs-tab-active-bg, #111827);
 	border-color: var(--etabs-tab-active-border, #111827);
+	box-shadow: none;
 }
 
-.etabs-tab-btn:focus-visible,
-.etabs-acc-btn:focus-visible {
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"]:focus-visible,
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"]:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 2px;
 }
 
-.etabs-tab-label {
+.wp-block-elementary-tabs .etabs-tab-label {
 	display: block;
+	color: inherit;
 }
 
-.etabs-tab-subtitle {
+.wp-block-elementary-tabs .etabs-tab-subtitle {
 	display: block;
 	font-size: 0.82em;
 	font-weight: 400;
 	opacity: 0.8;
+	color: inherit;
 }
 
 /* Optional Active Indicator Bar on Tabs */
-.etabs-has-indicator .etabs-tab-btn::after {
+.wp-block-elementary-tabs.etabs-has-indicator .etabs-nav > button.etabs-tab-btn[type="button"]::after {
 	content: "";
 	position: absolute;
 	left: 0;
@@ -85,30 +104,35 @@
 	pointer-events: none;
 }
 
-.etabs-has-indicator .etabs-tab-btn.is-active::after {
+.wp-block-elementary-tabs.etabs-has-indicator .etabs-nav > button.etabs-tab-btn[type="button"].is-active::after {
 	opacity: 1;
 }
 
 /* --------------------------------------------------------------------------
    Shared Accordion Trigger Button & Icon (.etabs-acc-btn)
    -------------------------------------------------------------------------- */
-.etabs-acc-btn {
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"] {
 	display: flex;
 	align-items: center;
 	justify-content: flex-start;
 	gap: var(--etabs-acc-icon-gap, 14px);
 	width: 100%;
+	margin: 0;
 	padding: var(--etabs-acc-py, 16px) var(--etabs-acc-px, 18px);
 	font-family: inherit;
 	font-size: var(--etabs-acc-fs, 17px);
 	font-weight: var(--etabs-acc-fw, 500);
 	line-height: 1.35;
+	text-transform: none;
+	letter-spacing: normal;
 	color: var(--etabs-acc-color, #111827);
 	background: var(--etabs-acc-bg, transparent);
 	border: var(--etabs-acc-bw, 1px) solid var(--etabs-acc-border, #d1d5db);
 	border-radius: var(--etabs-acc-radius, 4px);
+	box-shadow: none;
 	cursor: pointer;
 	text-align: left;
+	text-decoration: none;
 	appearance: none;
 	transition:
 		color var(--etabs-duration, 280ms) ease,
@@ -116,32 +140,43 @@
 		border-color var(--etabs-duration, 280ms) ease;
 }
 
-.etabs-acc-btn:hover {
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"]:focus {
+	color: var(--etabs-acc-color, #111827);
+	background: var(--etabs-acc-bg, transparent);
+	border-color: var(--etabs-acc-border, #d1d5db);
+	box-shadow: none;
+}
+
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"]:hover {
 	color: var(--etabs-acc-hover-color, #111827);
 	background: var(--etabs-acc-hover-bg, rgba(0, 0, 0, 0.03));
 	border-color: var(--etabs-acc-hover-border, #9ca3af);
+	box-shadow: none;
 }
 
-.etabs-acc-heading {
+.wp-block-elementary-tabs .etabs-acc-heading {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
 	flex: 1 1 auto;
 	min-width: 0;
+	color: inherit;
 }
 
-.etabs-acc-title {
+.wp-block-elementary-tabs .etabs-acc-title {
 	display: block;
+	color: inherit;
 }
 
-.etabs-acc-subtitle {
+.wp-block-elementary-tabs .etabs-acc-subtitle {
 	display: block;
 	font-size: 0.84em;
 	font-weight: 400;
 	opacity: 0.8;
+	color: inherit;
 }
 
-.etabs-acc-icon {
+.wp-block-elementary-tabs .etabs-acc-icon {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -171,12 +206,14 @@
 }
 
 /* Open Icon Micro-Animations */
-.etabs-item.is-acc-open > .etabs-acc-btn {
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"],
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:hover,
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:focus {
 	color: var(--etabs-acc-active-color, #111827);
 	background: var(--etabs-acc-active-bg, transparent);
 }
 
-.etabs-item.is-acc-open > .etabs-acc-btn .etabs-acc-icon {
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"] .etabs-acc-icon {
 	color: var(--etabs-acc-icon-active-col, currentColor);
 }
 
@@ -217,7 +254,7 @@
    DESKTOP BREAKPOINT (1025px+)
    ========================================================================== */
 @media (min-width: 1025px) {
-	.etabs-root .etabs-tab-btn {
+	.wp-block-elementary-tabs.etabs-root .etabs-nav > button.etabs-tab-btn[type="button"] {
 		font-size: var(--etabs-tab-fs-desktop, 16px);
 	}
 
@@ -246,7 +283,7 @@
 		justify-content: flex-end;
 	}
 
-	.etabs-desktop-horizontal.etabs-align-stretch .etabs-nav .etabs-tab-btn {
+	.wp-block-elementary-tabs.etabs-desktop-horizontal.etabs-align-stretch .etabs-nav > button.etabs-tab-btn[type="button"] {
 		flex: 1 1 0%;
 	}
 
@@ -275,13 +312,13 @@
 		gap: var(--etabs-tab-gap, 8px);
 	}
 
-	.etabs-desktop-vertical .etabs-tab-btn {
+	.wp-block-elementary-tabs.etabs-desktop-vertical .etabs-nav > button.etabs-tab-btn[type="button"] {
 		width: 100%;
 		align-items: flex-start;
 		text-align: left;
 	}
 
-	.etabs-desktop-vertical.etabs-has-indicator .etabs-tab-btn::after {
+	.wp-block-elementary-tabs.etabs-desktop-vertical.etabs-has-indicator .etabs-nav > button.etabs-tab-btn[type="button"]::after {
 		top: 0;
 		bottom: 0;
 		left: 0;
@@ -297,8 +334,8 @@
 	}
 
 	/* Shared Desktop Tabs Panel Visibility (Horizontal + Vertical) */
-	.etabs-desktop-horizontal .etabs-acc-btn,
-	.etabs-desktop-vertical .etabs-acc-btn {
+	.wp-block-elementary-tabs.etabs-desktop-horizontal button.etabs-acc-btn[type="button"],
+	.wp-block-elementary-tabs.etabs-desktop-vertical button.etabs-acc-btn[type="button"] {
 		display: none;
 	}
 
@@ -347,7 +384,7 @@
 		border-color: var(--etabs-acc-active-border, #111827);
 	}
 
-	.etabs-desktop-accordion .etabs-item > .etabs-acc-btn {
+	.wp-block-elementary-tabs.etabs-desktop-accordion .etabs-item > button.etabs-acc-btn[type="button"] {
 		border: 0;
 		border-radius: 0;
 	}
@@ -388,7 +425,7 @@
    TABLET BREAKPOINT (768px – 1024px)
    ========================================================================== */
 @media (min-width: 768px) and (max-width: 1024px) {
-	.etabs-root .etabs-tab-btn {
+	.wp-block-elementary-tabs.etabs-root .etabs-nav > button.etabs-tab-btn[type="button"] {
 		font-size: var(--etabs-tab-fs-tablet, 15px);
 	}
 
@@ -417,7 +454,7 @@
 		justify-content: flex-end;
 	}
 
-	.etabs-tablet-horizontal.etabs-align-stretch .etabs-nav .etabs-tab-btn {
+	.wp-block-elementary-tabs.etabs-tablet-horizontal.etabs-align-stretch .etabs-nav > button.etabs-tab-btn[type="button"] {
 		flex: 1 1 0%;
 	}
 
@@ -446,13 +483,13 @@
 		gap: var(--etabs-tab-gap, 8px);
 	}
 
-	.etabs-tablet-vertical .etabs-tab-btn {
+	.wp-block-elementary-tabs.etabs-tablet-vertical .etabs-nav > button.etabs-tab-btn[type="button"] {
 		width: 100%;
 		align-items: flex-start;
 		text-align: left;
 	}
 
-	.etabs-tablet-vertical.etabs-has-indicator .etabs-tab-btn::after {
+	.wp-block-elementary-tabs.etabs-tablet-vertical.etabs-has-indicator .etabs-nav > button.etabs-tab-btn[type="button"]::after {
 		top: 0;
 		bottom: 0;
 		left: 0;
@@ -468,8 +505,8 @@
 	}
 
 	/* Shared Tablet Tabs Panel Visibility */
-	.etabs-tablet-horizontal .etabs-acc-btn,
-	.etabs-tablet-vertical .etabs-acc-btn {
+	.wp-block-elementary-tabs.etabs-tablet-horizontal button.etabs-acc-btn[type="button"],
+	.wp-block-elementary-tabs.etabs-tablet-vertical button.etabs-acc-btn[type="button"] {
 		display: none;
 	}
 
@@ -518,7 +555,7 @@
 		border-color: var(--etabs-acc-active-border, #111827);
 	}
 
-	.etabs-tablet-accordion .etabs-item > .etabs-acc-btn {
+	.wp-block-elementary-tabs.etabs-tablet-accordion .etabs-item > button.etabs-acc-btn[type="button"] {
 		border: 0;
 		border-radius: 0;
 	}
@@ -559,7 +596,7 @@
    MOBILE BREAKPOINT (0 – 767px)
    ========================================================================== */
 @media (max-width: 767px) {
-	.etabs-root .etabs-tab-btn {
+	.wp-block-elementary-tabs.etabs-root .etabs-nav > button.etabs-tab-btn[type="button"] {
 		font-size: var(--etabs-tab-fs-tablet, 15px);
 	}
 
@@ -583,7 +620,7 @@
 		scrollbar-width: thin;
 	}
 
-	.etabs-mobile-horizontal .etabs-tab-btn {
+	.wp-block-elementary-tabs.etabs-mobile-horizontal .etabs-nav > button.etabs-tab-btn[type="button"] {
 		flex: 0 0 auto;
 	}
 
@@ -606,15 +643,15 @@
 		gap: var(--etabs-tab-gap, 8px);
 	}
 
-	.etabs-mobile-vertical .etabs-tab-btn {
+	.wp-block-elementary-tabs.etabs-mobile-vertical .etabs-nav > button.etabs-tab-btn[type="button"] {
 		width: 100%;
 		align-items: flex-start;
 		text-align: left;
 	}
 
 	/* Shared Mobile Tabs Panel Visibility */
-	.etabs-mobile-horizontal .etabs-acc-btn,
-	.etabs-mobile-vertical .etabs-acc-btn {
+	.wp-block-elementary-tabs.etabs-mobile-horizontal button.etabs-acc-btn[type="button"],
+	.wp-block-elementary-tabs.etabs-mobile-vertical button.etabs-acc-btn[type="button"] {
 		display: none;
 	}
 
@@ -663,7 +700,7 @@
 		border-color: var(--etabs-acc-active-border, #111827);
 	}
 
-	.etabs-mobile-accordion .etabs-item > .etabs-acc-btn {
+	.wp-block-elementary-tabs.etabs-mobile-accordion .etabs-item > button.etabs-acc-btn[type="button"] {
 		border: 0;
 		border-radius: 0;
 	}

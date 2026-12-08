@@ -56,21 +56,90 @@ const FONT_WEIGHT_OPTIONS = [
 	{ label: '700 (Bold)', value: '700' },
 ];
 
-function extractThemeColors( settings ) {
-	if ( ! settings || typeof settings !== 'object' ) {
+const WP_DEFAULT_COLORS = [
+	{ name: __( 'Black', 'elementary-tabs' ), color: '#000000' },
+	{ name: __( 'Cyan bluish gray', 'elementary-tabs' ), color: '#abb8c3' },
+	{ name: __( 'White', 'elementary-tabs' ), color: '#ffffff' },
+	{ name: __( 'Pale pink', 'elementary-tabs' ), color: '#f78da7' },
+	{ name: __( 'Vivid red', 'elementary-tabs' ), color: '#cf2e2e' },
+	{ name: __( 'Luminous vivid orange', 'elementary-tabs' ), color: '#ff6900' },
+	{ name: __( 'Luminous vivid amber', 'elementary-tabs' ), color: '#fcb900' },
+	{ name: __( 'Light green cyan', 'elementary-tabs' ), color: '#7bdcb5' },
+	{ name: __( 'Vivid green cyan', 'elementary-tabs' ), color: '#00d084' },
+	{ name: __( 'Pale cyan blue', 'elementary-tabs' ), color: '#8ed1fc' },
+	{ name: __( 'Vivid cyan blue', 'elementary-tabs' ), color: '#0693e3' },
+	{ name: __( 'Vivid purple', 'elementary-tabs' ), color: '#9b51e0' },
+];
+
+function normalizeColorList( list ) {
+	if ( ! Array.isArray( list ) ) {
 		return [];
 	}
-	if ( Array.isArray( settings.colors ) && settings.colors.length > 0 ) {
-		return settings.colors;
-	}
-	const paletteGroup = settings.__experimentalFeatures?.color?.palette;
-	if ( paletteGroup && typeof paletteGroup === 'object' ) {
+
+	return list
+		.filter(
+			( item ) =>
+				item &&
+				typeof item === 'object' &&
+				typeof item.color === 'string' &&
+				item.color.trim() !== ''
+		)
+		.map( ( item ) => ( {
+			name: item.name || item.slug || item.color,
+			color: item.color,
+		} ) );
+}
+
+function extractColorPalettes( settings ) {
+	if ( ! settings || typeof settings !== 'object' ) {
 		return [
-			...( Array.isArray( paletteGroup.theme ) ? paletteGroup.theme : [] ),
-			...( Array.isArray( paletteGroup.custom ) ? paletteGroup.custom : [] ),
+			{
+				name: __( 'Default', 'elementary-tabs' ),
+				colors: WP_DEFAULT_COLORS,
+			},
 		];
 	}
-	return [];
+
+	const paletteGroup =
+		settings?.color?.palette ||
+		settings?.__experimentalFeatures?.color?.palette;
+
+	const themeList = normalizeColorList(
+		Array.isArray( paletteGroup?.theme ) && paletteGroup.theme.length > 0
+			? paletteGroup.theme
+			: settings.colors
+	);
+	const customList = normalizeColorList( paletteGroup?.custom );
+	const defaultList = normalizeColorList(
+		Array.isArray( paletteGroup?.default ) && paletteGroup.default.length > 0
+			? paletteGroup.default
+			: WP_DEFAULT_COLORS
+	);
+
+	const groups = [];
+
+	if ( themeList.length > 0 ) {
+		groups.push( {
+			name: __( 'Theme', 'elementary-tabs' ),
+			colors: themeList,
+		} );
+	}
+
+	if ( customList.length > 0 ) {
+		groups.push( {
+			name: __( 'Custom', 'elementary-tabs' ),
+			colors: customList,
+		} );
+	}
+
+	if ( defaultList.length > 0 ) {
+		groups.push( {
+			name: __( 'Default', 'elementary-tabs' ),
+			colors: defaultList,
+		} );
+	}
+
+	return groups;
 }
 
 function ColorRow( { label, value, onChange, colors, fallback } ) {
@@ -250,7 +319,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	const [ activeClientId, setActiveClientId ] = useState( null );
 	const [ previewDevice, setPreviewDevice ] = useState( 'desktop' );
 
-	const { childBlocks, selectedChildId, themeColors } = useSelect(
+	const { childBlocks, selectedChildId, colorPalettes } = useSelect(
 		( select ) => {
 			const editor = select( 'core/block-editor' );
 			const children = editor.getBlocks( clientId );
@@ -283,7 +352,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			return {
 				childBlocks: children,
 				selectedChildId: matchedId,
-				themeColors: extractThemeColors( settings ),
+				colorPalettes: extractColorPalettes( settings ),
 			};
 		},
 		[ clientId ]
@@ -310,7 +379,9 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				childBlocks.length - 1,
 				Math.max( 0, defaultActiveTab || 0 )
 			);
-			setActiveClientId( childBlocks[ safeIdx ]?.clientId || childBlocks[ 0 ].clientId );
+			setActiveClientId(
+				childBlocks[ safeIdx ]?.clientId || childBlocks[ 0 ].clientId
+			);
 		}
 	}, [ childBlocks, activeClientId, defaultActiveTab ] );
 
@@ -318,8 +389,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		0,
 		childBlocks.findIndex( ( b ) => b.clientId === activeClientId )
 	);
-	const effectiveActiveId =
-		childBlocks[ activeIndex ]?.clientId || null;
+	const effectiveActiveId = childBlocks[ activeIndex ]?.clientId || null;
 
 	const handleAddTab = () => {
 		const nextNum = childBlocks.length + 1;
@@ -495,7 +565,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		<>
 			<InspectorControls>
 				<PanelBody
-					title={ __( 'Responsive Modes (D / T / M)', 'elementary-tabs' ) }
+					title={ __(
+						'Responsive Modes (D / T / M)',
+						'elementary-tabs'
+					) }
 					initialOpen={ true }
 				>
 					<SelectControl
@@ -508,7 +581,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						} }
 					/>
 					<SelectControl
-						label={ __( 'Tablet (768px – 1024px)', 'elementary-tabs' ) }
+						label={ __(
+							'Tablet (768px – 1024px)',
+							'elementary-tabs'
+						) }
 						value={ layoutTablet }
 						options={ LAYOUT_OPTIONS }
 						onChange={ ( val ) => {
@@ -528,14 +604,29 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 					{ anyHorizontal && (
 						<SelectControl
-							label={ __( 'Horizontal Tab Alignment', 'elementary-tabs' ) }
+							label={ __(
+								'Horizontal Tab Alignment',
+								'elementary-tabs'
+							) }
 							value={ tabAlignment }
 							options={ [
-								{ label: __( 'Left', 'elementary-tabs' ), value: 'left' },
-								{ label: __( 'Center', 'elementary-tabs' ), value: 'center' },
-								{ label: __( 'Right', 'elementary-tabs' ), value: 'right' },
 								{
-									label: __( 'Stretch Equal Width', 'elementary-tabs' ),
+									label: __( 'Left', 'elementary-tabs' ),
+									value: 'left',
+								},
+								{
+									label: __( 'Center', 'elementary-tabs' ),
+									value: 'center',
+								},
+								{
+									label: __( 'Right', 'elementary-tabs' ),
+									value: 'right',
+								},
+								{
+									label: __(
+										'Stretch Equal Width',
+										'elementary-tabs'
+									),
 									value: 'stretch',
 								},
 							] }
@@ -548,24 +639,38 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					{ anyVertical && (
 						<>
 							<SelectControl
-								label={ __( 'Vertical Nav Position', 'elementary-tabs' ) }
+								label={ __(
+									'Vertical Nav Position',
+									'elementary-tabs'
+								) }
 								value={ verticalNavPosition }
 								options={ [
 									{
-										label: __( 'Left Column', 'elementary-tabs' ),
+										label: __(
+											'Left Column',
+											'elementary-tabs'
+										),
 										value: 'left',
 									},
 									{
-										label: __( 'Right Column', 'elementary-tabs' ),
+										label: __(
+											'Right Column',
+											'elementary-tabs'
+										),
 										value: 'right',
 									},
 								] }
 								onChange={ ( val ) =>
-									setAttributes( { verticalNavPosition: val } )
+									setAttributes( {
+										verticalNavPosition: val,
+									} )
 								}
 							/>
 							<RangeControl
-								label={ __( 'Vertical Nav Width (px)', 'elementary-tabs' ) }
+								label={ __(
+									'Vertical Nav Width (px)',
+									'elementary-tabs'
+								) }
 								value={ verticalNavWidth }
 								min={ 140 }
 								max={ 520 }
@@ -574,7 +679,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								}
 							/>
 							<RangeControl
-								label={ __( 'Vertical Nav-to-Panel Gap (px)', 'elementary-tabs' ) }
+								label={ __(
+									'Vertical Nav-to-Panel Gap (px)',
+									'elementary-tabs'
+								) }
 								value={ verticalGap }
 								min={ 0 }
 								max={ 80 }
@@ -626,7 +734,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								value: 'closed',
 							},
 							{
-								label: __( 'First Item Open', 'elementary-tabs' ),
+								label: __(
+									'First Item Open',
+									'elementary-tabs'
+								),
 								value: 'first',
 							},
 							{
@@ -702,7 +813,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					) }
 
 					<RangeControl
-						label={ __( 'Transition Duration (ms)', 'elementary-tabs' ) }
+						label={ __(
+							'Transition Duration (ms)',
+							'elementary-tabs'
+						) }
 						value={ transitionDuration }
 						min={ 0 }
 						max={ 800 }
@@ -712,13 +826,21 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						}
 					/>
 				</PanelBody>
+			</InspectorControls>
 
+			<InspectorControls group="styles">
 				<PanelBody
-					title={ __( 'Tabs Bar Styling & Colors', 'elementary-tabs' ) }
-					initialOpen={ false }
+					title={ __(
+						'Tabs Bar Styling & Colors',
+						'elementary-tabs'
+					) }
+					initialOpen={ true }
 				>
 					<RangeControl
-						label={ __( 'Gap Between Tabs (px)', 'elementary-tabs' ) }
+						label={ __(
+							'Gap Between Tabs (px)',
+							'elementary-tabs'
+						) }
 						value={ tabGap }
 						min={ 0 }
 						max={ 48 }
@@ -737,7 +859,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						}
 					/>
 					<RangeControl
-						label={ __( 'Tab Vertical Padding (px)', 'elementary-tabs' ) }
+						label={ __(
+							'Tab Vertical Padding (px)',
+							'elementary-tabs'
+						) }
 						value={ tabPaddingY }
 						min={ 4 }
 						max={ 40 }
@@ -790,7 +915,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						}
 					/>
 					<RangeControl
-						label={ __( 'Tab Border Width (px)', 'elementary-tabs' ) }
+						label={ __(
+							'Tab Border Width (px)',
+							'elementary-tabs'
+						) }
 						value={ tabBorderWidth }
 						min={ 0 }
 						max={ 6 }
@@ -799,7 +927,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						}
 					/>
 					<RangeControl
-						label={ __( 'Tab Border Radius (px)', 'elementary-tabs' ) }
+						label={ __(
+							'Tab Border Radius (px)',
+							'elementary-tabs'
+						) }
 						value={ tabBorderRadius }
 						min={ 0 }
 						max={ 50 }
@@ -835,25 +966,31 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							label={ __( 'Tab Text', 'elementary-tabs' ) }
 							value={ tabTextColor }
 							fallback="#374151"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { tabTextColor: val } )
 							}
 						/>
 						<ColorRow
-							label={ __( 'Tab Text (Hover)', 'elementary-tabs' ) }
+							label={ __(
+								'Tab Text (Hover)',
+								'elementary-tabs'
+							) }
 							value={ tabTextHoverColor }
 							fallback="#111827"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { tabTextHoverColor: val } )
 							}
 						/>
 						<ColorRow
-							label={ __( 'Tab Text (Active)', 'elementary-tabs' ) }
+							label={ __(
+								'Tab Text (Active)',
+								'elementary-tabs'
+							) }
 							value={ tabTextActiveColor }
 							fallback="#FFFFFF"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { tabTextActiveColor: val } )
 							}
@@ -862,7 +999,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							label={ __( 'Tab Background', 'elementary-tabs' ) }
 							value={ tabBgColor }
 							fallback="transparent"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { tabBgColor: val } )
 							}
@@ -874,7 +1011,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							) }
 							value={ tabBgHoverColor }
 							fallback="#F3F4F6"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { tabBgHoverColor: val } )
 							}
@@ -886,7 +1023,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							) }
 							value={ tabBgActiveColor }
 							fallback="#111827"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { tabBgActiveColor: val } )
 							}
@@ -895,25 +1032,31 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							label={ __( 'Tab Border', 'elementary-tabs' ) }
 							value={ tabBorderColor }
 							fallback="#E5E7EB"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { tabBorderColor: val } )
 							}
 						/>
 						<ColorRow
-							label={ __( 'Tab Border (Hover)', 'elementary-tabs' ) }
+							label={ __(
+								'Tab Border (Hover)',
+								'elementary-tabs'
+							) }
 							value={ tabBorderHoverColor }
 							fallback="#D1D5DB"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { tabBorderHoverColor: val } )
 							}
 						/>
 						<ColorRow
-							label={ __( 'Tab Border (Active)', 'elementary-tabs' ) }
+							label={ __(
+								'Tab Border (Active)',
+								'elementary-tabs'
+							) }
 							value={ tabBorderActiveColor }
 							fallback="#111827"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { tabBorderActiveColor: val } )
 							}
@@ -926,7 +1069,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								) }
 								value={ tabIndicatorColor }
 								fallback="#111827"
-								colors={ themeColors }
+								colors={ colorPalettes }
 								onChange={ ( val ) =>
 									setAttributes( { tabIndicatorColor: val } )
 								}
@@ -940,7 +1083,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								) }
 								value={ navBorderColor }
 								fallback="#E5E7EB"
-								colors={ themeColors }
+								colors={ colorPalettes }
 								onChange={ ( val ) =>
 									setAttributes( { navBorderColor: val } )
 								}
@@ -950,19 +1093,31 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				<PanelBody
-					title={ __( 'Accordion & Icon Styling', 'elementary-tabs' ) }
+					title={ __(
+						'Accordion & Icon Styling',
+						'elementary-tabs'
+					) }
 					initialOpen={ false }
 				>
 					<SelectControl
-						label={ __( 'Accordion Icon Style', 'elementary-tabs' ) }
+						label={ __(
+							'Accordion Icon Style',
+							'elementary-tabs'
+						) }
 						value={ accIconStyle }
 						options={ [
 							{
-								label: __( '+ to × (Smooth Rotate)', 'elementary-tabs' ),
+								label: __(
+									'+ to × (Smooth Rotate)',
+									'elementary-tabs'
+								),
 								value: 'plus-x',
 							},
 							{
-								label: __( '+ to − (Plus / Minus)', 'elementary-tabs' ),
+								label: __(
+									'+ to − (Plus / Minus)',
+									'elementary-tabs'
+								),
 								value: 'plus-minus',
 							},
 							{
@@ -982,15 +1137,24 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					{ accIconStyle !== 'none' && (
 						<>
 							<SelectControl
-								label={ __( 'Icon Position', 'elementary-tabs' ) }
+								label={ __(
+									'Icon Position',
+									'elementary-tabs'
+								) }
 								value={ accIconPosition }
 								options={ [
 									{
-										label: __( 'Left of Title', 'elementary-tabs' ),
+										label: __(
+											'Left of Title',
+											'elementary-tabs'
+										),
 										value: 'left',
 									},
 									{
-										label: __( 'Right of Title', 'elementary-tabs' ),
+										label: __(
+											'Right of Title',
+											'elementary-tabs'
+										),
 										value: 'right',
 									},
 								] }
@@ -999,7 +1163,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								}
 							/>
 							<RangeControl
-								label={ __( 'Icon Size (px)', 'elementary-tabs' ) }
+								label={ __(
+									'Icon Size (px)',
+									'elementary-tabs'
+								) }
 								value={ accIconSize }
 								min={ 14 }
 								max={ 40 }
@@ -1008,7 +1175,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								}
 							/>
 							<RangeControl
-								label={ __( 'Icon Stroke Thickness', 'elementary-tabs' ) }
+								label={ __(
+									'Icon Stroke Thickness',
+									'elementary-tabs'
+								) }
 								value={ accIconStrokeWidth }
 								min={ 1 }
 								max={ 4 }
@@ -1067,7 +1237,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						}
 					/>
 					<RangeControl
-						label={ __( 'Accordion Font Size (px)', 'elementary-tabs' ) }
+						label={ __(
+							'Accordion Font Size (px)',
+							'elementary-tabs'
+						) }
 						value={ accFontSize }
 						min={ 13 }
 						max={ 30 }
@@ -1076,7 +1249,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						}
 					/>
 					<SelectControl
-						label={ __( 'Accordion Font Weight', 'elementary-tabs' ) }
+						label={ __(
+							'Accordion Font Weight',
+							'elementary-tabs'
+						) }
 						value={ accFontWeight }
 						options={ FONT_WEIGHT_OPTIONS }
 						onChange={ ( val ) =>
@@ -1084,7 +1260,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						}
 					/>
 					<RangeControl
-						label={ __( 'Accordion Border Width (px)', 'elementary-tabs' ) }
+						label={ __(
+							'Accordion Border Width (px)',
+							'elementary-tabs'
+						) }
 						value={ accBorderWidth }
 						min={ 0 }
 						max={ 6 }
@@ -1120,7 +1299,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							label={ __( 'Accordion Text', 'elementary-tabs' ) }
 							value={ accTextColor }
 							fallback="#111827"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { accTextColor: val } )
 							}
@@ -1132,7 +1311,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							) }
 							value={ accTextHoverColor }
 							fallback="#111827"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { accTextHoverColor: val } )
 							}
@@ -1144,7 +1323,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							) }
 							value={ accTextActiveColor }
 							fallback="#111827"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { accTextActiveColor: val } )
 							}
@@ -1156,7 +1335,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							) }
 							value={ accBgColor }
 							fallback="transparent"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { accBgColor: val } )
 							}
@@ -1168,7 +1347,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							) }
 							value={ accBgHoverColor }
 							fallback="rgba(0, 0, 0, 0.03)"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { accBgHoverColor: val } )
 							}
@@ -1180,16 +1359,19 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							) }
 							value={ accBgActiveColor }
 							fallback="transparent"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { accBgActiveColor: val } )
 							}
 						/>
 						<ColorRow
-							label={ __( 'Accordion Border', 'elementary-tabs' ) }
+							label={ __(
+								'Accordion Border',
+								'elementary-tabs'
+							) }
 							value={ accBorderColor }
 							fallback="#D1D5DB"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { accBorderColor: val } )
 							}
@@ -1201,7 +1383,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							) }
 							value={ accBorderHoverColor }
 							fallback="#9CA3AF"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { accBorderHoverColor: val } )
 							}
@@ -1213,7 +1395,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							) }
 							value={ accBorderActiveColor }
 							fallback="#111827"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { accBorderActiveColor: val } )
 							}
@@ -1222,16 +1404,19 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							label={ __( 'Icon Color', 'elementary-tabs' ) }
 							value={ accIconColor }
 							fallback="currentColor"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { accIconColor: val } )
 							}
 						/>
 						<ColorRow
-							label={ __( 'Icon Color (Open)', 'elementary-tabs' ) }
+							label={ __(
+								'Icon Color (Open)',
+								'elementary-tabs'
+							) }
 							value={ accIconActiveColor }
 							fallback="currentColor"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { accIconActiveColor: val } )
 							}
@@ -1280,7 +1465,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						}
 					/>
 					<RangeControl
-						label={ __( 'Panel Border Width (px)', 'elementary-tabs' ) }
+						label={ __(
+							'Panel Border Width (px)',
+							'elementary-tabs'
+						) }
 						value={ panelBorderWidth }
 						min={ 0 }
 						max={ 6 }
@@ -1302,19 +1490,25 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 					<div className="etabs-color-section">
 						<ColorRow
-							label={ __( 'Panel Background', 'elementary-tabs' ) }
+							label={ __(
+								'Panel Background',
+								'elementary-tabs'
+							) }
 							value={ panelBgColor }
 							fallback="transparent"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { panelBgColor: val } )
 							}
 						/>
 						<ColorRow
-							label={ __( 'Panel Border Color', 'elementary-tabs' ) }
+							label={ __(
+								'Panel Border Color',
+								'elementary-tabs'
+							) }
 							value={ panelBorderColor }
 							fallback="#E5E7EB"
-							colors={ themeColors }
+							colors={ colorPalettes }
 							onChange={ ( val ) =>
 								setAttributes( { panelBorderColor: val } )
 							}
@@ -1350,7 +1544,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							size="small"
 							onClick={ handleMovePrev }
 							disabled={ activeIndex <= 0 }
-							label={ __( 'Move Active Tab Back', 'elementary-tabs' ) }
+							label={ __(
+								'Move Active Tab Back',
+								'elementary-tabs'
+							) }
 						>
 							←
 						</Button>
