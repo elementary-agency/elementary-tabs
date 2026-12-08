@@ -3,7 +3,7 @@
  * Plugin Name:       Elementary Tabs – Responsive Tabs & Accordion for FSE
  * Plugin URI:        https://github.com/elementary-agency/elementary-tabs
  * Description:       Lightweight, FSE-native responsive Tabs and Accordion container block with independent Desktop, Tablet, and Mobile modes.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Elementary Agency
@@ -15,6 +15,10 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
+}
+
+if ( ! defined( 'ELEMENTARY_TABS_VERSION' ) ) {
+	define( 'ELEMENTARY_TABS_VERSION', '1.0.1' );
 }
 
 /**

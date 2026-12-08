@@ -1,6 +1,6 @@
 <?php
 /**
- * Server-side dynamic renderer for Elementary Tabs (v1.0.0).
+ * Server-side dynamic renderer for Elementary Tabs (v1.0.1).
  * Outputs dual-trigger (Tabs nav + Accordion headers) with single-render InnerBlocks panels.
  *
  * @var array    $attributes Block attributes.
@@ -317,7 +317,7 @@ if ( ! function_exists( 'elementary_tabs_render_block_template' ) ) {
 			? $attributes['tabFontWeight']
 			: '600';
 		$tab_border_w     = max( 0, min( 8, absint( $attributes['tabBorderWidth'] ?? 1 ) ) );
-		$tab_radius       = max( 0, min( 60, absint( $attributes['tabBorderRadius'] ?? 6 ) ) ) ;
+		$tab_radius       = max( 0, min( 60, absint( $attributes['tabBorderRadius'] ?? 6 ) ) );
 		$tab_indicator_h  = max( 0, min( 8, absint( $attributes['tabIndicatorHeight'] ?? 0 ) ) );
 		$show_nav_border  = ! empty( $attributes['showNavBorder'] );
 
@@ -475,7 +475,8 @@ if ( ! function_exists( 'elementary_tabs_render_block_template' ) ) {
 				$inline_deps = ( wp_style_is( 'elementary-tabs-style', 'registered' ) && ! wp_style_is( 'elementary-tabs-style', 'done' ) )
 					? array( 'elementary-tabs-style' )
 					: array();
-				wp_register_style( $inline_handle, false, $inline_deps, '1.0.0' );
+				$plugin_ver  = defined( 'ELEMENTARY_TABS_VERSION' ) ? ELEMENTARY_TABS_VERSION : '1.0.1';
+				wp_register_style( $inline_handle, false, $inline_deps, $plugin_ver );
 			}
 			wp_enqueue_style( $inline_handle );
 			wp_add_inline_style( $inline_handle, $scoped_color_css );

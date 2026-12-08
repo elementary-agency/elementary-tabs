@@ -13,7 +13,6 @@ import {
 	RangeControl,
 	ToggleControl,
 	Button,
-	ButtonGroup,
 	Dropdown,
 	ColorIndicator,
 	ColorPalette,
@@ -297,18 +296,23 @@ function DeviceSelector( { value, onChange } ) {
 	];
 
 	return (
-		<ButtonGroup className="etabs-device-group">
+		<div
+			role="group"
+			aria-label={ __( 'Preview device', 'elementary-tabs' ) }
+			className="components-button-group etabs-device-group"
+		>
 			{ devices.map( ( dev ) => (
 				<Button
 					key={ dev.id }
 					variant={ value === dev.id ? 'primary' : 'secondary' }
 					size="small"
+					aria-pressed={ value === dev.id }
 					onClick={ () => onChange( dev.id ) }
 				>
 					{ dev.label }
 				</Button>
 			) ) }
-		</ButtonGroup>
+		</div>
 	);
 }
 
