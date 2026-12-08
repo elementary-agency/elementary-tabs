@@ -16,8 +16,8 @@
 
 /* --------------------------------------------------------------------------
    Shared Tab Trigger Button (.etabs-tab-btn)
-   High-specificity scoping prevents theme / editor button rules from overriding
-   custom text, hover, active, border, and background colors.
+   High-specificity scoping + explicit inner span color binding prevents
+   theme, container, and editor button/span rules from overriding tab text colors.
    -------------------------------------------------------------------------- */
 .wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"] {
 	position: relative;
@@ -33,7 +33,8 @@
 	line-height: 1.35;
 	text-transform: none;
 	letter-spacing: normal;
-	color: var(--etabs-tab-color, #374151);
+	color: var(--etabs-tab-color, #374151) !important;
+	-webkit-text-fill-color: currentColor;
 	background: var(--etabs-tab-bg, transparent);
 	border: var(--etabs-tab-bw, 1px) solid var(--etabs-tab-border, #e5e7eb);
 	border-radius: var(--etabs-tab-radius, 6px);
@@ -48,27 +49,53 @@
 		border-color var(--etabs-duration, 280ms) ease;
 }
 
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"] .etabs-tab-label,
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"] .etabs-tab-subtitle {
+	color: var(--etabs-tab-color, #374151) !important;
+	-webkit-text-fill-color: currentColor;
+	transition: color var(--etabs-duration, 280ms) ease;
+}
+
 .wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"]:focus {
-	color: var(--etabs-tab-color, #374151);
+	color: var(--etabs-tab-color, #374151) !important;
 	background: var(--etabs-tab-bg, transparent);
 	border-color: var(--etabs-tab-border, #e5e7eb);
 	box-shadow: none;
 }
 
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"]:focus .etabs-tab-label,
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"]:focus .etabs-tab-subtitle {
+	color: var(--etabs-tab-color, #374151) !important;
+}
+
 .wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"]:hover {
-	color: var(--etabs-tab-hover-color, #111827);
+	color: var(--etabs-tab-hover-color, #111827) !important;
 	background: var(--etabs-tab-hover-bg, #f3f4f6);
 	border-color: var(--etabs-tab-hover-border, #d1d5db);
 	box-shadow: none;
 }
 
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"]:hover .etabs-tab-label,
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"]:hover .etabs-tab-subtitle {
+	color: var(--etabs-tab-hover-color, #111827) !important;
+}
+
 .wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active,
 .wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover,
 .wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus {
-	color: var(--etabs-tab-active-color, #ffffff);
+	color: var(--etabs-tab-active-color, #ffffff) !important;
 	background: var(--etabs-tab-active-bg, #111827);
 	border-color: var(--etabs-tab-active-border, #111827);
 	box-shadow: none;
+}
+
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active .etabs-tab-label,
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active .etabs-tab-subtitle,
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover .etabs-tab-label,
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover .etabs-tab-subtitle,
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus .etabs-tab-label,
+.wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus .etabs-tab-subtitle {
+	color: var(--etabs-tab-active-color, #ffffff) !important;
 }
 
 .wp-block-elementary-tabs .etabs-nav > button.etabs-tab-btn[type="button"]:focus-visible,
@@ -79,7 +106,6 @@
 
 .wp-block-elementary-tabs .etabs-tab-label {
 	display: block;
-	color: inherit;
 }
 
 .wp-block-elementary-tabs .etabs-tab-subtitle {
@@ -87,7 +113,6 @@
 	font-size: 0.82em;
 	font-weight: 400;
 	opacity: 0.8;
-	color: inherit;
 }
 
 /* Optional Active Indicator Bar on Tabs */
@@ -125,7 +150,8 @@
 	line-height: 1.35;
 	text-transform: none;
 	letter-spacing: normal;
-	color: var(--etabs-acc-color, #111827);
+	color: var(--etabs-acc-color, #111827) !important;
+	-webkit-text-fill-color: currentColor;
 	background: var(--etabs-acc-bg, transparent);
 	border: var(--etabs-acc-bw, 1px) solid var(--etabs-acc-border, #d1d5db);
 	border-radius: var(--etabs-acc-radius, 4px);
@@ -140,18 +166,38 @@
 		border-color var(--etabs-duration, 280ms) ease;
 }
 
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"] .etabs-acc-heading,
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"] .etabs-acc-title,
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"] .etabs-acc-subtitle {
+	color: var(--etabs-acc-color, #111827) !important;
+	-webkit-text-fill-color: currentColor;
+	transition: color var(--etabs-duration, 280ms) ease;
+}
+
 .wp-block-elementary-tabs button.etabs-acc-btn[type="button"]:focus {
-	color: var(--etabs-acc-color, #111827);
+	color: var(--etabs-acc-color, #111827) !important;
 	background: var(--etabs-acc-bg, transparent);
 	border-color: var(--etabs-acc-border, #d1d5db);
 	box-shadow: none;
 }
 
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"]:focus .etabs-acc-heading,
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"]:focus .etabs-acc-title,
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"]:focus .etabs-acc-subtitle {
+	color: var(--etabs-acc-color, #111827) !important;
+}
+
 .wp-block-elementary-tabs button.etabs-acc-btn[type="button"]:hover {
-	color: var(--etabs-acc-hover-color, #111827);
+	color: var(--etabs-acc-hover-color, #111827) !important;
 	background: var(--etabs-acc-hover-bg, rgba(0, 0, 0, 0.03));
 	border-color: var(--etabs-acc-hover-border, #9ca3af);
 	box-shadow: none;
+}
+
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"]:hover .etabs-acc-heading,
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"]:hover .etabs-acc-title,
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"]:hover .etabs-acc-subtitle {
+	color: var(--etabs-acc-hover-color, #111827) !important;
 }
 
 .wp-block-elementary-tabs .etabs-acc-heading {
@@ -160,12 +206,10 @@
 	gap: 2px;
 	flex: 1 1 auto;
 	min-width: 0;
-	color: inherit;
 }
 
 .wp-block-elementary-tabs .etabs-acc-title {
 	display: block;
-	color: inherit;
 }
 
 .wp-block-elementary-tabs .etabs-acc-subtitle {
@@ -173,17 +217,16 @@
 	font-size: 0.84em;
 	font-weight: 400;
 	opacity: 0.8;
-	color: inherit;
 }
 
-.wp-block-elementary-tabs .etabs-acc-icon {
+.wp-block-elementary-tabs button.etabs-acc-btn[type="button"] .etabs-acc-icon {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	flex: 0 0 var(--etabs-acc-icon-size, 24px);
 	width: var(--etabs-acc-icon-size, 24px);
 	height: var(--etabs-acc-icon-size, 24px);
-	color: var(--etabs-acc-icon-color, currentColor);
+	color: var(--etabs-acc-icon-color, currentColor) !important;
 	transition: color var(--etabs-duration, 280ms) ease;
 }
 
@@ -209,12 +252,24 @@
 .wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"],
 .wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:hover,
 .wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:focus {
-	color: var(--etabs-acc-active-color, #111827);
+	color: var(--etabs-acc-active-color, #111827) !important;
 	background: var(--etabs-acc-active-bg, transparent);
 }
 
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"] .etabs-acc-heading,
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"] .etabs-acc-title,
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"] .etabs-acc-subtitle,
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:hover .etabs-acc-heading,
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:hover .etabs-acc-title,
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:hover .etabs-acc-subtitle,
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:focus .etabs-acc-heading,
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:focus .etabs-acc-title,
+.wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:focus .etabs-acc-subtitle {
+	color: var(--etabs-acc-active-color, #111827) !important;
+}
+
 .wp-block-elementary-tabs .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"] .etabs-acc-icon {
-	color: var(--etabs-acc-icon-active-col, currentColor);
+	color: var(--etabs-acc-icon-active-col, currentColor) !important;
 }
 
 .etabs-icon-style-plus-x .etabs-item.is-acc-open > .etabs-acc-btn .etabs-acc-icon svg {

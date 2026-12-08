@@ -48,10 +48,10 @@ if ( ! function_exists( 'elementary_tabs_sanitize_color' ) ) {
 		}
 
 		// 4. Functional rgb()/rgba() and hsl()/hsla() (comma or modern space/slash syntax).
-		$rgb_comma = '/^rgba?\(\s*\d{1,3}%?\s*,\s*\d{1,3}%?\s*,\s*\d{1,3}%?(?:\s*,\s*(?:0|1|0?\.\d+|\d{1,3}%))?\s*\)$/iD';
-		$rgb_space = '/^rgba?\(\s*\d{1,3}%?\s+\d{1,3}%?\s+\d{1,3}%?(?:\s*\/\s*(?:0|1|0?\.\d+|\d{1,3}%))?\s*\)$/iD';
-		$hsl_comma = '/^hsla?\(\s*\d{1,3}(?:\.\d+)?(?:deg|rad|grad|turn)?\s*,\s*\d{1,3}(?:\.\d+)?%\s*,\s*\d{1,3}(?:\.\d+)?%(?:\s*,\s*(?:0|1|0?\.\d+|\d{1,3}%))?\s*\)$/iD';
-		$hsl_space = '/^hsla?\(\s*\d{1,3}(?:\.\d+)?(?:deg|rad|grad|turn)?\s+\d{1,3}(?:\.\d+)?%\s+\d{1,3}(?:\.\d+)?%(?:\s*\/\s*(?:0|1|0?\.\d+|\d{1,3}%))?\s*\)$/iD';
+		$rgb_comma = '/^rgba?\(\s*\d{1,3}%?\s*,\s*\d{1,3}%?\s*,\s*\d{1,3}%?(?:\s*,\s*(?:0(?:\.\d+)?|1(?:\.0+)?|\.\d+|\d{1,3}%))?\s*\)$/iD';
+		$rgb_space = '/^rgba?\(\s*\d{1,3}%?\s+\d{1,3}%?\s+\d{1,3}%?(?:\s*\/\s*(?:0(?:\.\d+)?|1(?:\.0+)?|\.\d+|\d{1,3}%))?\s*\)$/iD';
+		$hsl_comma = '/^hsla?\(\s*\d{1,3}(?:\.\d+)?(?:deg|rad|grad|turn)?\s*,\s*\d{1,3}(?:\.\d+)?%\s*,\s*\d{1,3}(?:\.\d+)?%(?:\s*,\s*(?:0(?:\.\d+)?|1(?:\.0+)?|\.\d+|\d{1,3}%))?\s*\)$/iD';
+		$hsl_space = '/^hsla?\(\s*\d{1,3}(?:\.\d+)?(?:deg|rad|grad|turn)?\s+\d{1,3}(?:\.\d+)?%\s+\d{1,3}(?:\.\d+)?%(?:\s*\/\s*(?:0(?:\.\d+)?|1(?:\.0+)?|\.\d+|\d{1,3}%))?\s*\)$/iD';
 
 		if (
 			preg_match( $rgb_comma, $candidate ) ||
@@ -63,11 +63,91 @@ if ( ! function_exists( 'elementary_tabs_sanitize_color' ) ) {
 		}
 
 		// 5. WordPress / FSE theme custom property references: var(--wp--preset--color--slug).
-		if ( preg_match( '/^var\(\s*--[a-zA-Z0-9_-]+\s*\)$/D', $candidate ) ) {
+		if ( preg_match( '/^var\(\s*--[a-zA-Z0-9_-]+(?:\s*,\s*(?:#[0-9a-fA-F]{3,8}|transparent|currentColor|inherit))?\s*\)$/iD', $candidate ) ) {
 			return $candidate;
 		}
 
 		return $fallback;
+	}
+}
+
+if ( ! function_exists( 'elementary_tabs_build_scoped_color_css' ) ) {
+	/**
+	 * Builds high-specificity scoped CSS rules for an individual block instance's
+	 * already-sanitized tab and accordion text/icon colors.
+	 *
+	 * @param string $instance_uid Sanitized unique block instance identifier.
+	 * @param array  $colors       Map of validated CSS color values.
+	 * @return string Scoped CSS rules ready for wp_add_inline_style().
+	 */
+	function elementary_tabs_build_scoped_color_css( string $instance_uid, array $colors ): string {
+		$safe_uid = sanitize_html_class( $instance_uid );
+		if ( '' === $safe_uid ) {
+			return '';
+		}
+
+		$scope           = ':is(html,#etabs-s1):is(html,#etabs-s2) .wp-block-elementary-tabs[data-etabs-uid="' . $safe_uid . '"]';
+		$tab_text        = $colors['tab_text'];
+		$tab_hover       = $colors['tab_hover'];
+		$tab_active      = $colors['tab_active'];
+		$acc_text        = $colors['acc_text'];
+		$acc_hover       = $colors['acc_hover'];
+		$acc_active      = $colors['acc_active'];
+		$acc_icon        = $colors['acc_icon'];
+		$acc_icon_active = $colors['acc_icon_active'];
+
+		$css  = $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active),';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):focus,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active) .etabs-tab-label,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):focus .etabs-tab-label,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active) .etabs-tab-subtitle,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):focus .etabs-tab-subtitle{color:' . $tab_text . ' !important;-webkit-text-fill-color:' . $tab_text . ' !important;}';
+
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):hover,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):hover .etabs-tab-label,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):hover .etabs-tab-subtitle{color:' . $tab_hover . ' !important;-webkit-text-fill-color:' . $tab_hover . ' !important;}';
+
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"].is-active,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"].is-active .etabs-tab-label,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover .etabs-tab-label,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus .etabs-tab-label,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"].is-active .etabs-tab-subtitle,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover .etabs-tab-subtitle,';
+		$css .= $scope . ' .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus .etabs-tab-subtitle{color:' . $tab_active . ' !important;-webkit-text-fill-color:' . $tab_active . ' !important;}';
+
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"],';
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"]:focus,';
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"] .etabs-acc-heading,';
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"]:focus .etabs-acc-heading,';
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"] .etabs-acc-title,';
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"]:focus .etabs-acc-title,';
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"] .etabs-acc-subtitle,';
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"]:focus .etabs-acc-subtitle{color:' . $acc_text . ' !important;-webkit-text-fill-color:' . $acc_text . ' !important;}';
+
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"]:hover,';
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"]:hover .etabs-acc-heading,';
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"]:hover .etabs-acc-title,';
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"]:hover .etabs-acc-subtitle{color:' . $acc_hover . ' !important;-webkit-text-fill-color:' . $acc_hover . ' !important;}';
+
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"],';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:hover,';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:focus,';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"] .etabs-acc-heading,';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:hover .etabs-acc-heading,';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:focus .etabs-acc-heading,';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"] .etabs-acc-title,';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:hover .etabs-acc-title,';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:focus .etabs-acc-title,';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"] .etabs-acc-subtitle,';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:hover .etabs-acc-subtitle,';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"]:focus .etabs-acc-subtitle{color:' . $acc_active . ' !important;-webkit-text-fill-color:' . $acc_active . ' !important;}';
+
+		$css .= $scope . ' .etabs-item:not(.is-acc-open) > button.etabs-acc-btn[type="button"] .etabs-acc-icon{color:' . $acc_icon . ' !important;}';
+		$css .= $scope . ' .etabs-item.is-acc-open > button.etabs-acc-btn[type="button"] .etabs-acc-icon{color:' . $acc_icon_active . ' !important;}';
+
+		return $css;
 	}
 }
 
@@ -237,7 +317,7 @@ if ( ! function_exists( 'elementary_tabs_render_block_template' ) ) {
 			? $attributes['tabFontWeight']
 			: '600';
 		$tab_border_w     = max( 0, min( 8, absint( $attributes['tabBorderWidth'] ?? 1 ) ) );
-		$tab_radius       = max( 0, min( 60, absint( $attributes['tabBorderRadius'] ?? 6 ) ) );
+		$tab_radius       = max( 0, min( 60, absint( $attributes['tabBorderRadius'] ?? 6 ) ) ) ;
 		$tab_indicator_h  = max( 0, min( 8, absint( $attributes['tabIndicatorHeight'] ?? 0 ) ) );
 		$show_nav_border  = ! empty( $attributes['showNavBorder'] );
 
@@ -373,7 +453,34 @@ if ( ! function_exists( 'elementary_tabs_render_block_template' ) ) {
 			$classes[] = 'etabs-has-indicator';
 		}
 
-		$instance_id     = wp_unique_id( 'etabs-' );
+		$instance_id = sanitize_html_class( wp_unique_id( 'etabs-' ) );
+
+		$scoped_color_css = elementary_tabs_build_scoped_color_css(
+			$instance_id,
+			array(
+				'tab_text'        => $tab_text_color,
+				'tab_hover'       => $tab_text_hover_color,
+				'tab_active'      => $tab_text_active_color,
+				'acc_text'        => $acc_text_color,
+				'acc_hover'       => $acc_text_hover_color,
+				'acc_active'      => $acc_text_active_color,
+				'acc_icon'        => $acc_icon_color,
+				'acc_icon_active' => $acc_icon_active_color,
+			)
+		);
+
+		if ( '' !== $scoped_color_css ) {
+			$inline_handle = 'elementary-tabs-inline-style';
+			if ( ! wp_style_is( $inline_handle, 'registered' ) ) {
+				$inline_deps = ( wp_style_is( 'elementary-tabs-style', 'registered' ) && ! wp_style_is( 'elementary-tabs-style', 'done' ) )
+					? array( 'elementary-tabs-style' )
+					: array();
+				wp_register_style( $inline_handle, false, $inline_deps, '1.0.0' );
+			}
+			wp_enqueue_style( $inline_handle );
+			wp_add_inline_style( $inline_handle, $scoped_color_css );
+		}
+
 		$frontend_config = array(
 			'instanceId'       => $instance_id,
 			'layoutDesktop'    => $layout_desktop,
@@ -392,6 +499,7 @@ if ( ! function_exists( 'elementary_tabs_render_block_template' ) ) {
 			array(
 				'class'             => implode( ' ', $classes ),
 				'style'             => $inline_style,
+				'data-etabs-uid'    => $instance_id,
 				'data-etabs-config' => wp_json_encode( $frontend_config ),
 			)
 		);

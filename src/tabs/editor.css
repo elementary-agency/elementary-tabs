@@ -115,6 +115,38 @@
 
 .wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"] {
 	font-size: var(--etabs-tab-fs-current, 16px);
+	color: var(--etabs-tab-color, #374151) !important;
+	-webkit-text-fill-color: currentColor;
+}
+
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"] .etabs-tab-label,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"] .etabs-tab-subtitle {
+	color: var(--etabs-tab-color, #374151) !important;
+	-webkit-text-fill-color: currentColor;
+}
+
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"]:focus,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"]:focus .etabs-tab-label,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"]:focus .etabs-tab-subtitle {
+	color: var(--etabs-tab-color, #374151) !important;
+}
+
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"]:hover,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"]:hover .etabs-tab-label,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"]:hover .etabs-tab-subtitle {
+	color: var(--etabs-tab-hover-color, #111827) !important;
+}
+
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"].is-active,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"].is-active .etabs-tab-label,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"].is-active .etabs-tab-subtitle,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover .etabs-tab-label,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover .etabs-tab-subtitle,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus .etabs-tab-label,
+.wp-block-elementary-tabs.etabs-editor-root .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus .etabs-tab-subtitle {
+	color: var(--etabs-tab-active-color, #ffffff) !important;
 }
 
 /* Accordion Preview in Editor */
@@ -124,16 +156,51 @@
 	gap: var(--etabs-acc-gap, 12px);
 }
 
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"],
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"] .etabs-acc-heading,
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"] .etabs-acc-title,
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"] .etabs-acc-subtitle,
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"]:focus,
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"]:focus .etabs-acc-heading,
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"]:focus .etabs-acc-title,
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"]:focus .etabs-acc-subtitle {
+	color: var(--etabs-acc-color, #111827) !important;
+	-webkit-text-fill-color: currentColor;
+}
+
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"]:hover,
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"]:hover .etabs-acc-heading,
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"]:hover .etabs-acc-title,
+.wp-block-elementary-tabs.etabs-editor-root button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"]:hover .etabs-acc-subtitle {
+	color: var(--etabs-acc-hover-color, #111827) !important;
+}
+
 .wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"],
 .wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"]:hover,
 .wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"]:focus {
-	color: var(--etabs-acc-active-color, #111827);
+	color: var(--etabs-acc-active-color, #111827) !important;
 	background: var(--etabs-acc-active-bg, transparent);
 	border-color: var(--etabs-acc-active-border, #111827);
 }
 
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"] .etabs-acc-heading,
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"] .etabs-acc-title,
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"] .etabs-acc-subtitle,
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"]:hover .etabs-acc-heading,
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"]:hover .etabs-acc-title,
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"]:hover .etabs-acc-subtitle,
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"]:focus .etabs-acc-heading,
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"]:focus .etabs-acc-title,
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"]:focus .etabs-acc-subtitle {
+	color: var(--etabs-acc-active-color, #111827) !important;
+}
+
+.wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger[type="button"] .etabs-acc-icon {
+	color: var(--etabs-acc-icon-color, currentColor) !important;
+}
+
 .wp-block-elementary-tabs button.etabs-acc-btn.etabs-editor-acc-trigger.is-open[type="button"] .etabs-acc-icon {
-	color: var(--etabs-acc-icon-active-col, currentColor);
+	color: var(--etabs-acc-icon-active-col, currentColor) !important;
 }
 
 .etabs-editor-root.etabs-icon-style-plus-x .etabs-editor-acc-trigger.is-open .etabs-acc-icon svg {

@@ -71,6 +71,119 @@ const WP_DEFAULT_COLORS = [
 	{ name: __( 'Vivid purple', 'elementary-tabs' ), color: '#9b51e0' },
 ];
 
+function sanitizeEditorCssColor( rawColor, fallback ) {
+	if ( typeof rawColor !== 'string' ) {
+		return fallback;
+	}
+	const trimmed = rawColor.trim();
+	if ( ! trimmed || /[;{}<>\\]/.test( trimmed ) ) {
+		return fallback;
+	}
+	return trimmed;
+}
+
+function buildEditorScopedColorCss( uid, colors ) {
+	if ( ! uid ) {
+		return '';
+	}
+
+	const scope = `:is(html,#etabs-s1):is(html,#etabs-s2) .wp-block-elementary-tabs[data-etabs-uid="${ uid }"]`;
+	const tabText = sanitizeEditorCssColor( colors.tabTextColor, '#374151' );
+	const tabHover = sanitizeEditorCssColor(
+		colors.tabTextHoverColor,
+		'#111827'
+	);
+	const tabActive = sanitizeEditorCssColor(
+		colors.tabTextActiveColor,
+		'#FFFFFF'
+	);
+	const accText = sanitizeEditorCssColor( colors.accTextColor, '#111827' );
+	const accHover = sanitizeEditorCssColor(
+		colors.accTextHoverColor,
+		'#111827'
+	);
+	const accActive = sanitizeEditorCssColor(
+		colors.accTextActiveColor,
+		'#111827'
+	);
+	const accIcon = sanitizeEditorCssColor(
+		colors.accIconColor,
+		'currentColor'
+	);
+	const accIconActive = sanitizeEditorCssColor(
+		colors.accIconActiveColor,
+		'currentColor'
+	);
+
+	return `
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active),
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):focus,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active) .etabs-tab-label,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):focus .etabs-tab-label,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active) .etabs-tab-subtitle,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):focus .etabs-tab-subtitle {
+	color: ${ tabText } !important;
+	-webkit-text-fill-color: ${ tabText } !important;
+}
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):hover,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):hover .etabs-tab-label,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"]:not(.is-active):hover .etabs-tab-subtitle {
+	color: ${ tabHover } !important;
+	-webkit-text-fill-color: ${ tabHover } !important;
+}
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"].is-active,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"].is-active .etabs-tab-label,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover .etabs-tab-label,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus .etabs-tab-label,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"].is-active .etabs-tab-subtitle,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"].is-active:hover .etabs-tab-subtitle,
+${ scope } .etabs-nav > button.etabs-tab-btn[type="button"].is-active:focus .etabs-tab-subtitle {
+	color: ${ tabActive } !important;
+	-webkit-text-fill-color: ${ tabActive } !important;
+}
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open),
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open):focus,
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open) .etabs-acc-heading,
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open):focus .etabs-acc-heading,
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open) .etabs-acc-title,
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open):focus .etabs-acc-title,
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open) .etabs-acc-subtitle,
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open):focus .etabs-acc-subtitle {
+	color: ${ accText } !important;
+	-webkit-text-fill-color: ${ accText } !important;
+}
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open):hover,
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open):hover .etabs-acc-heading,
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open):hover .etabs-acc-title,
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open):hover .etabs-acc-subtitle {
+	color: ${ accHover } !important;
+	-webkit-text-fill-color: ${ accHover } !important;
+}
+${ scope } button.etabs-acc-btn[type="button"].is-open,
+${ scope } button.etabs-acc-btn[type="button"].is-open:hover,
+${ scope } button.etabs-acc-btn[type="button"].is-open:focus,
+${ scope } button.etabs-acc-btn[type="button"].is-open .etabs-acc-heading,
+${ scope } button.etabs-acc-btn[type="button"].is-open:hover .etabs-acc-heading,
+${ scope } button.etabs-acc-btn[type="button"].is-open:focus .etabs-acc-heading,
+${ scope } button.etabs-acc-btn[type="button"].is-open .etabs-acc-title,
+${ scope } button.etabs-acc-btn[type="button"].is-open:hover .etabs-acc-title,
+${ scope } button.etabs-acc-btn[type="button"].is-open:focus .etabs-acc-title,
+${ scope } button.etabs-acc-btn[type="button"].is-open .etabs-acc-subtitle,
+${ scope } button.etabs-acc-btn[type="button"].is-open:hover .etabs-acc-subtitle,
+${ scope } button.etabs-acc-btn[type="button"].is-open:focus .etabs-acc-subtitle {
+	color: ${ accActive } !important;
+	-webkit-text-fill-color: ${ accActive } !important;
+}
+${ scope } button.etabs-acc-btn[type="button"]:not(.is-open) .etabs-acc-icon {
+	color: ${ accIcon } !important;
+}
+${ scope } button.etabs-acc-btn[type="button"].is-open .etabs-acc-icon {
+	color: ${ accIconActive } !important;
+}`;
+}
+
 function normalizeColorList( list ) {
 	if ( ! Array.isArray( list ) ) {
 		return [];
@@ -508,9 +621,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		.filter( Boolean )
 		.join( ' ' );
 
+	const safeUid =
+		String( clientId || 'etabs' ).replace( /[^a-zA-Z0-9_-]/g, '' ) ||
+		'etabs';
+
 	const blockProps = useBlockProps( {
 		className: rootClasses,
 		style: styleVars,
+		'data-etabs-uid': safeUid,
 	} );
 
 	const innerBlocksProps = useInnerBlocksProps(
@@ -529,12 +647,27 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		}
 	);
 
+	const scopedColorCss = buildEditorScopedColorCss( safeUid, {
+		tabTextColor,
+		tabTextHoverColor,
+		tabTextActiveColor,
+		accTextColor,
+		accTextHoverColor,
+		accTextActiveColor,
+		accIconColor,
+		accIconActiveColor,
+	} );
+
 	const inactiveCssRules = childBlocks
 		.filter( ( b ) => b.clientId !== effectiveActiveId )
 		.map(
 			( b ) =>
 				`[data-etabs-client-id="${ b.clientId }"] { display: none !important; }`
 		)
+		.join( '\n' );
+
+	const editorDynamicCss = [ scopedColorCss, inactiveCssRules ]
+		.filter( Boolean )
 		.join( '\n' );
 
 	const defaultTabSelectOptions = childBlocks.map( ( b, idx ) => {
@@ -1518,7 +1651,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			</InspectorControls>
 
 			<div { ...blockProps }>
-				{ inactiveCssRules && <style>{ inactiveCssRules }</style> }
+				{ editorDynamicCss && <style>{ editorDynamicCss }</style> }
 
 				<div className="etabs-editor-topbar">
 					<div className="etabs-editor-topbar__left">
