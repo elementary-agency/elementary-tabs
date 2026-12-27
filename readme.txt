@@ -4,13 +4,17 @@ Tags: tabs, accordion, block, gutenberg, fse
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Responsive Tabs and Accordion block for Gutenberg and FSE with independent Desktop, Tablet, and Mobile display modes.
 
 == Description ==
+
+**IMPORTANT — Discontinued & Moved to Elementary Blocks:** Standalone development of **Elementary Tabs** has ended. Active development continues in **[Elementary Blocks](https://wordpress.org/plugins/elementary-blocks/)** ([GitHub Repository](https://github.com/elementary-agency/elementary-blocks)).
+
+To migrate without losing existing tabs, deactivate Elementary Tabs first, then install and activate Elementary Blocks — your existing elementary/tabs blocks are recognized automatically.
 
 **Elementary Tabs** is a lightweight, zero-jQuery Gutenberg and Full Site Editing (FSE) block plugin that lets you display unrestricted `InnerBlocks` content as **Horizontal Tabs**, **Vertical Tabs**, or a **Collapsible Accordion** independently per device breakpoint.
 
@@ -35,6 +39,10 @@ https://github.com/elementary-agency/elementary-tabs
 
 == Changelog ==
 
+= 1.0.2 =
+* Discontinued standalone plugin: active development has moved to Elementary Blocks (https://wordpress.org/plugins/elementary-blocks/).
+* Added migration guidance and Plugins screen notice directing users to Elementary Blocks (https://github.com/elementary-agency/elementary-blocks).
+
 = 1.0.1 =
 * Tested and verified compatibility with WordPress 7.2.
 * Moved visual styling panels to the Block Inspector Styles tab while keeping responsive layout and behavior controls under Settings.
@@ -44,3 +52,8 @@ https://github.com/elementary-agency/elementary-tabs
 
 = 1.0.0 =
 * Initial release with Desktop/Tablet/Mobile responsive Horizontal Tabs, Vertical Tabs, and Accordion switching.
+
+== Upgrade Notice ==
+
+= 1.0.2 =
+Standalone development has ended. Active development continues as Elementary Blocks (https://wordpress.org/plugins/elementary-blocks/).

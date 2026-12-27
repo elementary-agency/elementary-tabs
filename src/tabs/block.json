@@ -2,12 +2,18 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "elementary/tabs",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"title": "Elementary Tabs",
 	"category": "elementary",
 	"icon": "table-row-after",
 	"description": "Responsive Tabs and Accordion container with independent Desktop, Tablet, and Mobile layout modes.",
-	"keywords": [ "tabs", "accordion", "toggle", "collapse", "elementary" ],
+	"keywords": [
+		"tabs",
+		"accordion",
+		"toggle",
+		"collapse",
+		"elementary"
+	],
 	"textdomain": "elementary-tabs",
 	"attributes": {
 		"layoutDesktop": {
@@ -284,7 +290,10 @@
 		}
 	},
 	"supports": {
-		"align": [ "wide", "full" ],
+		"align": [
+			"wide",
+			"full"
+		],
 		"anchor": true,
 		"html": false,
 		"spacing": {

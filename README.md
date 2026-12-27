@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **Obsolete — Continued as Elementary Blocks:** Standalone development of **Elementary Tabs** has ended. Active development continues in **[Elementary Blocks](https://wordpress.org/plugins/elementary-blocks/)**.
+> - **WordPress.org:** https://wordpress.org/plugins/elementary-blocks/
+> - **GitHub:** https://github.com/elementary-agency/elementary-blocks (`https://github.com/elementary-agency/elementary-blocks.git`)
+
 # Elementary Tabs – Responsive Tabs & Accordion for WordPress FSE
 
 Lightweight, FSE-native WordPress Gutenberg block plugin providing unrestricted **InnerBlocks** tabs that seamlessly transform between **Horizontal Tabs**, **Vertical Tabs**, and **Accordion** per device breakpoint without duplicating DOM content.
